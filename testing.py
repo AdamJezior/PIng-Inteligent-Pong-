@@ -1,5 +1,14 @@
 import turtle;
 
+global player_name1
+global player_name2
+global player1_score
+global player2_score
+global score_limit
+global ball_speed
+global match_time
+global player_color1
+global player_color2
 
 window = turtle.Screen()
 window.bgcolor("black")
@@ -111,18 +120,28 @@ window.onkeypress(paddle1_up,"w")
 window.onkeypress(paddle1_down,"s")
 window.onkeypress(paddle2_up,"Up")
 window.onkeypress(paddle2_down,"Down")
-global player_name1
-global player_name2
-global player1_score
-global player2_score
 
-def globals(p1n, p2n, p1s, p2s):
-    player_name1=p1n
-    player_name2=p2n
-    player1_score=p1s
-    player2_score=p2s
-    
-GameUI(player_name1,player_name2, player1_score, player2_score)
+def GameUI(p1n, p2n, p1s, p2s, score_lim, ball_sped, match_time_entry, pc1, pc2):
+    global player_name1
+    global player_name2
+    global player1_score
+    global player2_score
+    global score_limit
+    global ball_speed
+    global match_time
+    global player_color1
+    global player_color2
+    player_name1 = p1n
+    player_name2 = p2n
+    player1_score = p1s
+    player2_score = p2s
+    score_limit = score_lim
+    ball_speed = ball_sped
+    match_time = match_time_entry
+    player_color1 = pc1
+    player_color2 = pc2
+    window.update()
+
 while True:
     window.update()
 

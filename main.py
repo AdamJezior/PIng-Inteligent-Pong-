@@ -36,6 +36,7 @@ btn.pack(pady=5)
 import tkinter as tk
 
 from UI import GameUI
+import testing
 
 root = tk.Tk()
 
@@ -46,11 +47,29 @@ root.title("PIng-Intelligent-Pong")
 root.geometry('280x180')
 global player_name1
 global player_name2
+global player1_score
+global player2_score
+global score_lim
+global ball_sped
+global match_time_entry
+global player_color1
+global player_color2
 
+player_name1 = "Player 1"
+player_name2 = "Player 2"
+player1_score = 0
+player2_score = 0
+score_lim = 15
+ball_sped = 1
+match_time_entry = 60
+player_color1 = "white"
+player_color2 = "white"
 
 
 def Start():
-   GameUI(player_name1, player_name2, 0, 0)
+   root.destroy()
+   testing.GameUI(player_name1, player_name2, 0, 0, score_lim, ball_sped, match_time_entry, player_color1, player_color2)
+
 
 
 def settings():
@@ -61,9 +80,9 @@ def settings():
     def start_player_names():
         root.destroy()
         player_names()
-    def start_player_colors():
+    def start_player_colours():
         root.destroy()
-        player_colors()
+        player_colours()
     def start_score_limit():
         root.destroy()
         score_limit()
@@ -73,12 +92,15 @@ def settings():
     def return_to_main_menu():
         root.destroy()
         main_menu()
+    def start_match_time():
+        root.destroy()
+        match_time()
 
     lbl = tk.Label(root, text = "Settings\n")
     lbl.pack(pady=5)
     btn = tk.Button(root,text = "Enter player names",fg = "black", command=start_player_names)
     btn.pack(pady=5)
-    btn = tk.Button(root,text ="Enter player colors",fg = "black", command=start_player_colors)
+    btn = tk.Button(root,text ="Enter player colours",fg = "black", command=start_player_colours)
     btn.pack(pady=5)
     btn = tk.Button(root,text ="Enter score limit",fg = "black", command=start_score_limit)
     btn.pack(pady=5)
@@ -152,13 +174,13 @@ def dispPlayerNames():
     btn = tk.Button(root, text="Cancel", command=start_player_names)
     btn.pack(pady=5)
     
-def player_colors():
+def player_colours():
     global player_color1
     global player_color2
     root = tk.Tk()
-    root.title("Player colors")
+    root.title("Player colours")
     root.geometry('350x250')
-    lbl = tk.Label(root,text = "Enter player colors:\n")
+    lbl = tk.Label(root,text = "Enter player colours:\n")
     lbl.pack(pady=5)
 
     lbl = tk.Label(root,text = "Player 1: \n")
@@ -191,8 +213,8 @@ def score_limit():
     score_entry.pack(pady=5)
 
     def set_score_limit():
-        global score_limit
-        score_limit = int(score_entry.get())
+        global score_lim
+        score_lim = int(score_entry.get())
         root.destroy()
         settings()
     btn = tk.Button(root, text="Submit", command=set_score_limit)
@@ -208,6 +230,16 @@ def dispPlayerColors():
     lbl.pack(pady=5)
     lbl = tk.Label(root, text="Player 2 Color: " + player_color2)
     lbl.pack(pady=5)
+    def start_settings():
+        root.destroy()
+        settings()
+    def start_player_colours():
+        root.destroy()
+        player_colours()
+    btn = tk.Button(root, text="Confirm", command=start_settings)
+    btn.pack(pady=5)
+    btn = tk.Button(root, text="Cancel", command=start_player_colours)
+    btn.pack(pady=5)
     
 
 def ball_speed():
@@ -221,14 +253,14 @@ def ball_speed():
     speed_entry.pack(pady=5)
 
     def set_ball_speed():
-        global ball_speed
-        ball_speed = int(speed_entry.get())
+        global ball_sped
+        ball_sped = int(speed_entry.get())
         root.destroy()
         settings()
     btn = tk.Button(root, text="Submit", command=set_ball_speed)
     btn.pack(pady=5)
 
-def start_match_time():
+def match_time():
     global match_time_entry
     root = tk.Tk()
     root.title("Match Time")
