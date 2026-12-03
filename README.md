@@ -11,7 +11,6 @@ Plan: 3D Pong w/ angling, abilities?
 python via visual studio code
 
 
-Sprint 1 (learn Python basics + start coding)
 Sprint backlog tasks:
 		Person 1: Adam J
 Create a simple UI for the main menu,    (task complete)
