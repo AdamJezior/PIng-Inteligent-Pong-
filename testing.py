@@ -9,6 +9,15 @@ global ball_speed
 global match_time
 global player_color1
 global player_color2
+player_name1 = "Player 1"
+player_name2 = "Player 2"
+player1_score = 0
+player2_score = 0
+score_limit = 15
+ball_speed = 1
+match_time = 60
+player_color1 = "white"
+player_color2 = "white"
 
 window = turtle.Screen()
 window.bgcolor("black")
@@ -21,7 +30,7 @@ window.tracer(0)
 paddle1 = turtle.Turtle()
 paddle1.speed(0)
 paddle1.shape("square")
-paddle1.color("white")
+paddle1.color(player_color1)
 paddle1.shapesize(stretch_wid = 5, stretch_len = 1)
 paddle1.penup()
 paddle1.goto(-350, 0)
@@ -29,7 +38,7 @@ paddle1.goto(-350, 0)
 paddle2 = turtle.Turtle()
 paddle2.speed(0)
 paddle2.shape("square")
-paddle2.color("white")
+paddle2.color(player_color2)
 paddle2.shapesize(stretch_wid = 5, stretch_len = 1)
 paddle2.penup()
 paddle2.goto(350, 0)
@@ -56,7 +65,7 @@ line2.pendown()
 line2.forward(580)
 line2.hideturtle
 
-def GameUI(p1n, p2n, p1s, p2s):
+def GameUI():
 
     # Player 1 name
     lbl1 = turtle.Turtle()
@@ -65,7 +74,7 @@ def GameUI(p1n, p2n, p1s, p2s):
     lbl1.penup()
     lbl1.hideturtle()
     lbl1.goto(-425, 250)
-    lbl1.write(p1n, align="center", font=("Arial", 16, "normal"))
+    lbl1.write(player_name1, align="center", font=("Arial", 16, "normal"))
 
     # Player 1 wins
     lbl2 = turtle.Turtle()
@@ -74,7 +83,7 @@ def GameUI(p1n, p2n, p1s, p2s):
     lbl2.penup()
     lbl2.hideturtle()
     lbl2.goto(-425, 220)
-    lbl2.write("Wins: " + str(p1s), align="center", font=("Arial", 14, "normal"))
+    lbl2.write("Wins: " + str(player1_score), align="center", font=("Arial", 14, "normal"))
 
     # Player 2 name
     lbl3 = turtle.Turtle()
@@ -83,7 +92,7 @@ def GameUI(p1n, p2n, p1s, p2s):
     lbl3.penup()
     lbl3.hideturtle()
     lbl3.goto(425, 250)
-    lbl3.write(p2n, align="center", font=("Arial", 16, "normal"))
+    lbl3.write(player_name2, align="center", font=("Arial", 16, "normal"))
 
     # Player 2 wins
     lbl4 = turtle.Turtle()
@@ -92,7 +101,7 @@ def GameUI(p1n, p2n, p1s, p2s):
     lbl4.penup()
     lbl4.hideturtle()
     lbl4.goto(425, 220)
-    lbl4.write("Wins: " + str(p2s), align="center", font=("Arial", 14, "normal"))
+    lbl4.write("Wins: " + str(player2_score), align="center", font=("Arial", 14, "normal"))
 
 def paddle1_up():
     y = paddle1.ycor()
@@ -121,7 +130,7 @@ window.onkeypress(paddle1_down,"s")
 window.onkeypress(paddle2_up,"Up")
 window.onkeypress(paddle2_down,"Down")
 
-def GameUI(p1n, p2n, p1s, p2s, score_lim, ball_sped, match_time_entry, pc1, pc2):
+def Game_start(p1n, p2n, p1s, p2s, score_lim, ball_sped, match_time_entry, pc1, pc2):
     global player_name1
     global player_name2
     global player1_score
@@ -140,7 +149,6 @@ def GameUI(p1n, p2n, p1s, p2s, score_lim, ball_sped, match_time_entry, pc1, pc2)
     match_time = match_time_entry
     player_color1 = pc1
     player_color2 = pc2
-    window.update()
 
 while True:
     window.update()

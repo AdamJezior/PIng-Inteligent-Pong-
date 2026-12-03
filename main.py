@@ -35,9 +35,6 @@ btn.pack(pady=5)
 """
 import tkinter as tk
 
-from UI import GameUI
-import testing
-
 root = tk.Tk()
 
 # root window title and dimension
@@ -68,7 +65,8 @@ player_color2 = "white"
 
 def Start():
    root.destroy()
-   testing.GameUI(player_name1, player_name2, 0, 0, score_lim, ball_sped, match_time_entry, player_color1, player_color2)
+   import testing
+   testing.Game_start(player_name1, player_name2, 0, 0, score_lim, ball_sped, match_time_entry, player_color1, player_color2)
 
 
 
@@ -114,7 +112,7 @@ def settings():
 # button widget with red color text
 # inside
 def main_menu():
-    lbl = tk.Label(root,text = "Main menu\n\n")
+    lbl = tk.Label(root,text = "PING- Intelligent Pong\nA game by: Adam Jezior, Nathan Weir, Ryan Fadden,\n")
     lbl.grid(column=0, row=0)
     btn = tk.Button(root, text = "1. Start Game" ,fg = "red", command=Start)
     btn.grid(column=0, row=1)
