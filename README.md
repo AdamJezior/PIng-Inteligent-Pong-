@@ -19,13 +19,12 @@ Update UI to include some graphics,    (task complete)
 Make UI interactive,                     (task complete)
 	
 		Person 2: Adam M
-Create main game UI;                   (partially complete)
 Create pause menu,	                   (not started)
 ball physics						   (not started)
 
 		Person 3: Nathan W
 Create some simple object movement,    (task complete)
-Implement into main game UI,           (partially complete) 
+Implement into main game UI,           (task complete) 
 
 		Person 4; (floater) Ryan
 Create a score system,                 (partially complete)
