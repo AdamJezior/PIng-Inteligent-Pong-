@@ -1,23 +1,5 @@
 import turtle;
 
-global player_name1
-global player_name2
-global player1_score
-global player2_score
-global score_limit
-global ball_speed
-global match_time
-global player_color1
-global player_color2
-player_name1 = "Player 1"
-player_name2 = "Player 2"
-player1_score = 0
-player2_score = 0
-score_limit = 15
-ball_speed = 1
-match_time = 60
-player_color1 = "white"
-player_color2 = "white"
 
 window = turtle.Screen()
 window.bgcolor("black")
@@ -130,25 +112,7 @@ window.onkeypress(paddle1_down,"s")
 window.onkeypress(paddle2_up,"Up")
 window.onkeypress(paddle2_down,"Down")
 
-def Game_start(p1n, p2n, p1s, p2s, score_lim, ball_sped, match_time_entry, pc1, pc2):
-    global player_name1
-    global player_name2
-    global player1_score
-    global player2_score
-    global score_limit
-    global ball_speed
-    global match_time
-    global player_color1
-    global player_color2
-    player_name1 = p1n
-    player_name2 = p2n
-    player1_score = p1s
-    player2_score = p2s
-    score_limit = score_lim
-    ball_speed = ball_sped
-    match_time = match_time_entry
-    player_color1 = pc1
-    player_color2 = pc2
+
 
 while True:
     window.update()
